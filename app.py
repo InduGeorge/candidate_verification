@@ -14,9 +14,7 @@ from ai_agent import (
 )
 
 
-# --------------------------------------------------
 # 1. PAGE CONFIGURATION
-# --------------------------------------------------
 
 st.set_page_config(
     page_title="Candidate Verification System",
@@ -25,10 +23,7 @@ st.set_page_config(
 )
 
 
-# --------------------------------------------------
 # 2. INITIALISE SESSION STATE
-# --------------------------------------------------
-
 session_defaults = {
     "verification_active": False,
     "verification_fields": [],
@@ -47,9 +42,7 @@ for key, default_value in session_defaults.items():
         st.session_state[key] = default_value
 
 
-# --------------------------------------------------
 # 3. PAGE TITLE
-# --------------------------------------------------
 
 st.title("Candidate Detail Verification")
 
@@ -60,10 +53,8 @@ st.write(
 
 st.markdown("---")
 
-
-# --------------------------------------------------
 # 4. LOAD CANDIDATE DATA
-# --------------------------------------------------
+
 
 candidates = load_candidates()
 
@@ -71,10 +62,7 @@ if not candidates:
     st.warning("No candidate records are available.")
     st.stop()
 
-
-# --------------------------------------------------
 # 5. SELECT CANDIDATE
-# --------------------------------------------------
 
 st.subheader("Select Candidate")
 
@@ -103,10 +91,7 @@ if (
     st.session_state.manual_update_pending = None
     st.session_state.manual_update_feedback = ""
 
-
-# --------------------------------------------------
 # 6. DISPLAY EXISTING CANDIDATE DETAILS
-# --------------------------------------------------
 
 st.subheader("Existing Candidate Details")
 
@@ -117,9 +102,7 @@ st.write("**Phone:**", candidate.get("phone", ""))
 st.write("**Address:**", candidate.get("address", ""))
 
 
-# --------------------------------------------------
 # 7. START VERIFICATION
-# --------------------------------------------------
 
 if st.button(
     "Start Verification",
@@ -159,9 +142,7 @@ if st.button(
     st.experimental_rerun()
 
 
-# --------------------------------------------------
 # 8. CANDIDATE VERIFICATION WORKFLOW
-# --------------------------------------------------
 
 if st.session_state.verification_active:
 
@@ -188,9 +169,9 @@ if st.session_state.verification_active:
 
         pending = st.session_state.pending_correction
 
-        # ------------------------------------------
-        # 8A. WAITING FOR CANDIDATE CONFIRMATION
-        # ------------------------------------------
+       
+        #WAITING FOR CANDIDATE CONFIRMATION
+       
 
         if pending:
 
@@ -233,9 +214,8 @@ if st.session_state.verification_active:
 
                     st.experimental_rerun()
 
-        # ------------------------------------------
-        # 8B. COLLECT CANDIDATE RESPONSE
-        # ------------------------------------------
+        #COLLECT CANDIDATE RESPONSE
+       
 
         else:
 
@@ -274,9 +254,8 @@ if st.session_state.verification_active:
 
                 st.experimental_rerun()
 
-    # ----------------------------------------------
-    # 8C. ALL IDENTIFIED FIELDS HAVE BEEN REVIEWED
-    # ----------------------------------------------
+   
+    #ALL IDENTIFIED FIELDS HAVE BEEN REVIEWED
 
     else:
 
@@ -285,10 +264,7 @@ if st.session_state.verification_active:
 
         st.experimental_rerun()
 
-
-# --------------------------------------------------
 # 9. VERIFICATION COMPLETION MESSAGE
-# --------------------------------------------------
 
 if st.session_state.verification_complete:
 
@@ -299,10 +275,7 @@ if st.session_state.verification_complete:
         "Only confirmed corrections were saved."
     )
 
-
-# --------------------------------------------------
 # 10. UPDATE CANDIDATE DETAILS
-# --------------------------------------------------
 
 st.markdown("---")
 st.subheader("Update Candidate Details")
@@ -401,10 +374,9 @@ else:
                 st.session_state.manual_update_feedback
             )
 
-        # ------------------------------------------
+       
         # WAITING FOR MANUAL UPDATE CONFIRMATION
-        # ------------------------------------------
-
+       
         pending_update = st.session_state.manual_update_pending
 
         if (
@@ -459,9 +431,7 @@ else:
                     st.experimental_rerun()
 
 
-# --------------------------------------------------
 # 11. AUDIT HISTORY
-# --------------------------------------------------
 
 st.markdown("---")
 st.subheader("Audit History")
