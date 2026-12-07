@@ -62,7 +62,7 @@ candidate-verification-system/
     └── test_agent.py
 ```
 
-The `data` directory stores candidate records and audit history. These JSON files are maintained locally and excluded from the public Git repository.
+The `data` directory stores candidate records and audit history.
 
 ## Application Architecture
 
