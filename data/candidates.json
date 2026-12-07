@@ -1,0 +1,30 @@
+{
+    "CAND001": {
+        "name": "Rahul Kumar",
+        "email": "audit_test@gmail.com",
+        "phone": "8657900088",
+        "address": "shdhhsh,kochi,kerala,672222",
+        "status": "Not Started"
+    },
+    "CAND002": {
+        "name": "Rahul Kumar",
+        "email": "rahul123@gmail.com",
+        "phone": "9234567891",
+        "address": "12G,Kerala,kochi,612345",
+        "status": "Not Started"
+    },
+    "CAND003": {
+        "name": "Rahul Kumar",
+        "email": "hahgs@gmail.com",
+        "phone": "8777777221",
+        "address": "Kochi, Kerala - 682001",
+        "status": "Not Started"
+    },
+    "CAND004": {
+        "name": "Rahul Kumar",
+        "email": "rahul.new@gmail.com",
+        "phone": "98765432101",
+        "address": "Kochi",
+        "status": "Not Started"
+    }
+}
